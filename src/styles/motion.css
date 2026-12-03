@@ -1,0 +1,81 @@
+/* =========================================================================
+   Motion — calm, consistent and light.
+   - One gentle fade-up for content as it scrolls into view.
+   - Top-of-page content animates with CSS on load (no waiting for JavaScript).
+   - Only opacity and transform are animated (smooth on phones).
+   - Everything is switched off for visitors who prefer reduced motion.
+   ========================================================================= */
+
+main { overflow-x: clip; }
+
+/* Page change: a quick, soft fade */
+.page { animation: pageIn .35s ease-out both; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Top-of-page intro (CSS only) */
+.intro { animation: introUp .7s var(--ease) both; animation-delay: var(--delay, 0ms); }
+.intro-image { animation: introImage .9s var(--ease) .1s both; }
+@keyframes introUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes introImage { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* Scroll reveal */
+html.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--delay, 0ms); }
+html.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Gallery grid: soft fade when the filter changes */
+.image-grid li { animation: gridIn .45s ease-out both; animation-delay: calc(var(--i, 0) * 30ms); }
+@keyframes gridIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Carousels ---------- */
+.carousel { position: relative; min-width: 0; }
+.carousel-viewport { position: relative; overflow: hidden; touch-action: pan-y; outline-offset: 4px; border-radius: var(--radius); user-select: none; -webkit-user-select: none; }
+.carousel-viewport img { -webkit-user-drag: none; }
+
+/* slide: cards in a row, next card peeks on phones */
+.carousel-slide .carousel-viewport { margin-inline: -8px; padding-block: 6px 10px; border-radius: 0; }
+.carousel-track { --pv: var(--pv1); display: flex; transform: translate3d(calc(var(--pos) * -100% / var(--pv)), 0, 0); }
+.carousel-track.is-animated { transition: transform .7s cubic-bezier(.45, 0, .2, 1); }
+.carousel-cell { flex: 0 0 calc(100% / var(--pv)); padding-inline: 8px; min-width: 0; }
+@media (min-width: 640px) { .carousel-track { --pv: var(--pv2); } }
+@media (min-width: 1024px) { .carousel-track { --pv: var(--pv3); } }
+@media (min-width: 1280px) { .carousel-track { --pv: var(--pv4); } }
+
+/* fade: one slide at a time */
+.carousel-fade .carousel-stage { display: grid; }
+.carousel-fade .carousel-card { grid-area: 1 / 1; opacity: 0; transition: opacity .8s ease; }
+.carousel-fade .carousel-card.is-active { opacity: 1; z-index: 1; }
+
+/* slide content */
+.slide { display: grid; gap: 10px; margin: 0; }
+.slide-frame { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 4 / 5; background: var(--ivory); cursor: zoom-in; box-shadow: var(--shadow-sm); }
+a.slide-frame { cursor: pointer; }
+.slide-frame .picture { width: 100%; height: 100%; transition: transform .6s var(--ease); }
+.slide-frame:hover .picture { transform: scale(1.03); }
+.slide-placeholder { display: block; width: 100%; height: 100%; background: linear-gradient(160deg, #f8ece4, #f1ddd0); }
+.slide figcaption { font-size: .88rem; color: var(--muted); text-align: center; line-height: 1.4; padding-inline: 4px; }
+
+/* controls */
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; }
+.carousel-btn { width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--berry-deep); background: #fff; border: 1px solid var(--line);
+  transition: background .2s, color .2s, border-color .2s; }
+.carousel-btn:hover { background: var(--berry); border-color: var(--berry); color: #fff; }
+.carousel-play { width: 36px; height: 36px; margin-left: 2px; }
+.carousel-dots { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; max-width: 60vw; }
+.carousel-dot { width: 18px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; background: none; }
+.carousel-dot span { display: block; width: 7px; height: 7px; border-radius: 99px; background: #d9c1b4; transition: width .35s var(--ease), background .3s; }
+.carousel-dot.is-active { width: 30px; }
+.carousel-dot.is-active span { width: 22px; background: var(--berry); }
+.carousel-dot:hover span { background: var(--rose); }
+
+/* fade carousels sit in a narrow column so portrait images stay centred */
+.fade-wrap { width: min(100%, 440px); margin-inline: auto; }
+
+/* Lightbox */
+.lightbox[open] { animation: pageIn .25s ease-out; }
+.lightbox figure { animation: introImage .35s var(--ease); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  html.js [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Bhavani Fashion Designing Institute",
+  "short_name": "Bhavani",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ],
+  "theme_color": "#94033a",
+  "background_color": "#fdf6ec",
+  "display": "browser"
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <meta name="theme-color" content="#94033a"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <link rel="manifest" href="/site.webmanifest"/>
+    <script>document.documentElement.classList.add('js')</script>
+    <style>#bhv-intro{position:fixed;inset:0;z-index:9999;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#7d0a33,#3b0716 70%);display:grid;place-items:center;cursor:pointer}
+html.intro-on{overflow:hidden}
+.bi-silk{position:absolute;inset:-30%;opacity:.55;background:conic-gradient(from 200deg at 30% 60%,transparent,#c4215a66,transparent 30%,#e7a92b33,transparent 55%);filter:blur(30px);animation:biSilk 3.2s ease-in-out both}
+.bi-silk-b{animation-direction:reverse;background:conic-gradient(from 20deg at 70% 40%,transparent,#f8d28b33,transparent 35%,#94033a88,transparent 60%)}
+.bi-threads{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#e7b35a;stroke-width:2.2;stroke-linecap:round}
+.bi-threads path{stroke-dasharray:1700;stroke-dashoffset:1700;animation:biDraw 2.2s .2s cubic-bezier(.6,0,.2,1) forwards;filter:drop-shadow(0 0 6px #e7a92b)}
+.bi-threads .bi-thin{stroke-width:1;animation-delay:.5s}
+.bi-emb{stroke-width:1.2;stroke-dasharray:4 7;opacity:0;transform-origin:600px 400px;animation:biEmb 2.6s .4s ease-out forwards}
+.bi-spark{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;opacity:0;background:radial-gradient(circle,#fff 0 18%,#f8d28b 30%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:biSpark 1.2s var(--d) ease-in-out 2}
+.bi-brand{position:relative;z-index:2;text-align:center;opacity:0;animation:biBrand 1.6s .9s cubic-bezier(.2,.8,.2,1) forwards}
+.bi-brand img{width:min(68vw,380px);height:auto;filter:drop-shadow(0 0 22px #f8d28b88) brightness(1.15)}
+.bi-brand p{margin-top:14px;color:#f8d28b;font:italic 500 clamp(1rem,3.5vw,1.35rem)/1.3 'Playfair Display',Georgia,serif;letter-spacing:.06em;background:linear-gradient(90deg,#f8d28b,#fff6e0,#f8d28b);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:biShine 2s 1.4s linear}
+.bi-curtain{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;background:linear-gradient(90deg,#5d001f,#94033a);transition:transform .9s cubic-bezier(.7,0,.2,1);transform:scaleX(0)}
+.bi-l{left:0;transform-origin:left}.bi-r{right:0;transform-origin:right;background:linear-gradient(270deg,#5d001f,#94033a)}
+#bhv-intro.bi-out{background:transparent;pointer-events:none;transition:background 0s .45s}
+#bhv-intro.bi-out>*:not(.bi-curtain){opacity:0;transition:opacity .35s}
+#bhv-intro.bi-out .bi-curtain{animation:biCurtain .9s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes biCurtain{0%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes biSilk{from{transform:rotate(-12deg) scale(1.2)}to{transform:rotate(10deg) scale(1)}}
+@keyframes biDraw{to{stroke-dashoffset:0}}
+@keyframes biEmb{0%{opacity:0;transform:scale(.6) rotate(-40deg)}60%{opacity:.8}100%{opacity:.55;transform:none}}
+@keyframes biSpark{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(90deg)}}
+@keyframes biBrand{0%{opacity:0;transform:translateY(24px) scale(.92);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes biShine{from{background-position:200% 0}to{background-position:-200% 0}}</style>
+    <!--head-->
+    <title>Bhavani Fashion Designing Institute | Fashion Designing & Tailoring Classes in Dilsukhnagar, Hyderabad</title>
+    <meta name="robots" content="index,follow" data-head/>
+    <!--/head-->
+  </head>
+  <body>
+    <div id="bhv-intro" aria-hidden="true">
+      <div class="bi-silk bi-silk-a"></div><div class="bi-silk bi-silk-b"></div>
+      <svg class="bi-threads" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+        <path d="M-40 620 C 220 420, 420 760, 640 520 S 1020 300, 1260 420"/>
+        <path d="M-40 200 C 240 380, 470 60, 700 280 S 1050 520, 1260 240"/>
+        <path class="bi-thin" d="M-40 420 C 300 300, 520 600, 800 380 S 1100 200, 1260 330"/>
+        <g class="bi-emb"><circle cx="600" cy="400" r="150"/><circle cx="600" cy="400" r="176"/>
+          <path d="M600 250 q22 40 0 80 q-22-40 0-80M600 470 q22 40 0 80 q-22-40 0-80M450 400 q40-22 80 0 q-40 22-80 0M670 400 q40-22 80 0 q-40 22-80 0"/></g>
+      </svg>
+      <span class="bi-spark" style="--x:22%;--y:30%;--d:.5s"></span><span class="bi-spark" style="--x:76%;--y:24%;--d:.8s"></span>
+      <span class="bi-spark" style="--x:64%;--y:72%;--d:1.1s"></span><span class="bi-spark" style="--x:30%;--y:70%;--d:1.3s"></span>
+      <span class="bi-spark" style="--x:50%;--y:16%;--d:1s"></span><span class="bi-spark" style="--x:86%;--y:58%;--d:1.5s"></span>
+      <div class="bi-brand"><img src="/images/logo/bhavani-horizontal-logo-monogram.webp" width="640" height="174" alt=""/>
+        <p>Dream It. Design It. Wear It!</p></div>
+      <div class="bi-curtain bi-l"></div><div class="bi-curtain bi-r"></div>
+    </div>
+    <script>(function(){var i=document.getElementById('bhv-intro');try{if(sessionStorage.getItem('bhvIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches){i.remove();return}sessionStorage.setItem('bhvIntro','1')}catch(e){}document.documentElement.classList.add('intro-on');var done=function(){if(!i.isConnected)return;i.classList.add('bi-out');document.documentElement.classList.remove('intro-on');setTimeout(function(){i.remove()},900)};setTimeout(done,matchMedia('(pointer: coarse)').matches?2200:3000);i.addEventListener('click',done)})()</script>
+    <div id="root"><!--app--></div>
+    <noscript><p style="padding:1rem;text-align:center">For admissions call <a href="tel:+919391318407">+91 93913 18407</a>.</p></noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

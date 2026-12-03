@@ -1,0 +1,225 @@
+/* =========================================================================
+   Motion & layout enhancements (Dec 2026 · round 2)
+   Loaded last. Uses transform / opacity / clip-path only, for smooth performance.
+   Everything decorative is switched off for “reduce motion”.
+   ========================================================================= */
+:root { --fx-ease: cubic-bezier(.22, 1, .36, 1); --fx-spring: cubic-bezier(.34, 1.56, .64, 1); --fx-gold: #d4a64f; }
+
+/* ---------- Gallery: uniform frames, whole image visible ---------- */
+.image-grid.cols-uniform { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+@media (min-width: 768px) { .image-grid.cols-uniform { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
+@media (min-width: 1100px) { .image-grid.cols-uniform { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; } }
+.cols-uniform li { display: flex; min-width: 0; }
+.cols-uniform .tile { display: grid; grid-template-rows: auto 1fr; width: 100%; margin: 0; }
+.cols-uniform .tile-button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 10px; border: 1px solid #e6cfa4; border-radius: 18px;
+  background: linear-gradient(160deg, #fffaf5, #f9e9ea); box-shadow: 0 14px 30px -24px #87063688; overflow: hidden; cursor: zoom-in;
+  transition: transform .55s var(--fx-ease), box-shadow .55s var(--fx-ease), border-color .4s; }
+.cols-uniform .tile-button .picture { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; transition: transform .8s var(--fx-ease); }
+.cols-uniform .tile-button::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 246 224 / .55) 50%, transparent 65%); transform: translateX(-120%); }
+.cols-uniform .tile-button::after { content: ''; position: absolute; inset: 5px; border-radius: 14px; border: 1.5px solid var(--fx-gold); opacity: 0; transform: scale(1.04); transition: opacity .4s, transform .5s var(--fx-ease); pointer-events: none; }
+.cols-uniform figcaption { margin-top: 10px; text-align: center; font-size: .86rem; color: #6b5058; line-height: 1.35; transition: color .3s; }
+.cols-uniform .tile-button:hover, .cols-uniform .tile-button:focus-visible { border-color: var(--fx-gold); box-shadow: 0 26px 44px -26px #870636aa; }
+.cols-uniform .tile-button:hover::after, .cols-uniform .tile-button:focus-visible::after { opacity: 1; transform: none; }
+.cols-uniform .tile:hover figcaption { color: #870636; }
+@media (prefers-reduced-motion: no-preference) {
+  .cols-uniform li { animation: fxTileIn .8s var(--fx-ease) both; animation-delay: calc(var(--i, 0) * 55ms); }
+  .cols-uniform .tile-button:hover { transform: translateY(-6px) rotate(-.6deg); }
+  .cols-uniform li:nth-child(even) .tile-button:hover { transform: translateY(-6px) rotate(.6deg); }
+  .cols-uniform .tile-button:hover .picture { transform: scale(1.035); }
+  .cols-uniform .tile-button:hover::before { transform: translateX(120%); transition: transform .9s ease; }
+}
+
+/* ---------- Why Bhavani: content cards only ---------- */
+.why-section { position: relative; overflow: clip; }
+.why-cards { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .why-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
+@media (min-width: 1024px) { .why-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
+.why-card { position: relative; display: grid; justify-items: center; align-content: start; gap: 10px; text-align: center; height: 100%;
+  padding: 34px 22px 28px; background: #fffdfb; border: 1px solid #e6cfa4; border-radius: 22px; box-shadow: 0 18px 36px -30px #870636aa;
+  transition: transform .55s var(--fx-ease), box-shadow .55s var(--fx-ease), border-color .4s; overflow: hidden; isolation: isolate; }
+.why-card::before { content: ''; position: absolute; inset: auto -40% -60% -40%; height: 90%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, #f9dde6, transparent); opacity: .7; transition: transform .7s var(--fx-ease); }
+.why-card::after { content: ''; position: absolute; left: 50%; top: 0; width: 0; height: 3px; background: linear-gradient(90deg, #c4215a, var(--fx-gold)); transform: translateX(-50%); transition: width .55s var(--fx-ease); }
+.why-card h3 { font-family: var(--lx-serif, var(--serif)); color: #5d001f; font-size: 1.14rem; }
+.why-card p { color: #5f4a50; font-size: .94rem; }
+.why-icon { position: relative; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px;
+  color: #870636; background: linear-gradient(145deg, #fff3dc, #fbe3ea); border: 1px solid #e3bd77; box-shadow: 0 10px 22px -14px #87063688; }
+.why-icon::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 1.5px dashed #d4a64f99; }
+.why-card:hover { border-color: var(--fx-gold); box-shadow: 0 30px 50px -32px #870636bb; }
+.why-card:hover::after { width: 70%; }
+.why-card:hover::before { transform: translateY(-18%); }
+@media (prefers-reduced-motion: no-preference) {
+  .why-card { animation: fxFloat 6.5s ease-in-out calc(var(--n, 0) * -1.4s) infinite; }
+  .why-card:hover { animation-play-state: paused; transform: translateY(-10px); }
+  .why-icon::after { animation: fxSpin 14s linear infinite; }
+  .why-card:nth-child(1) .why-icon svg { animation: fxSnip 2.8s ease-in-out infinite; }
+  .why-card:nth-child(2) .why-icon svg { animation: fxSwing 3.2s ease-in-out infinite; transform-origin: 50% 10%; }
+  .why-card:nth-child(3) .why-icon svg { animation: fxBounce 2.6s var(--fx-ease) infinite; }
+  .why-card:nth-child(4) .why-icon svg { animation: fxBeat 2.2s ease-in-out infinite; }
+  .why-card:hover .why-icon { transform: rotate(-8deg) scale(1.08); transition: transform .5s var(--fx-spring); }
+  html.js .why-card[data-reveal]:not(.is-in) { transform: translateY(40px) scale(.94); }
+}
+
+/* ---------- Buttons: each kind moves differently ---------- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn-outline::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, #f8d28b, #f3c06a); transform: scaleX(0); transform-origin: right; transition: transform .45s var(--fx-ease); }
+.btn-outline:hover::before, .btn-outline:focus-visible::before { transform: scaleX(1); transform-origin: left; }
+.btn-whatsapp::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgb(37 211 102 / .55); z-index: -1; }
+.btn-gold { background-size: 220% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn-whatsapp:hover::before { animation: fxRing 1.1s ease-out infinite; }
+  .btn-whatsapp:hover svg { animation: fxWiggle .7s ease-in-out; }
+  .btn-primary:hover svg { animation: fxArrow .8s var(--fx-ease) infinite; }
+  .btn-gold:hover { animation: fxGoldFlow 1.6s linear infinite; background-image: linear-gradient(90deg, #c8902e, #f3cf7f, #c8902e); }
+  .btn-outline:active, .btn-primary:active { transform: scale(.95); transition-duration: .1s; }
+  .btn-sm:hover { transform: translateY(-2px) scale(1.03); }
+  .mobile-bar a:active svg, .header-icon:active svg { animation: fxPop .35s var(--fx-spring); }
+  .header-icon:hover svg { animation: fxWiggle .6s ease-in-out; }
+  .lx-social a:hover svg, .detail-links a:hover svg { animation: fxBounce .8s var(--fx-ease); }
+  .text-link:hover svg { animation: fxArrow .7s var(--fx-ease) infinite; }
+  .chip { transition: transform .35s var(--fx-spring), background-color .3s, color .3s; }
+  .chip:hover { transform: translateY(-3px); }
+  .chip.is-active { animation: fxPop .45s var(--fx-spring); }
+  .carousel-btn { transition: transform .35s var(--fx-spring), background-color .3s; }
+  .carousel-btn:hover { transform: scale(1.12) rotate(-6deg); }
+}
+
+/* ---------- Cards: distinct hover gestures ---------- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .course-card { transition: transform .6s var(--fx-ease), box-shadow .6s var(--fx-ease); transform-style: preserve-3d; }
+  .course-card:hover { transform: perspective(900px) rotateX(2deg) translateY(-8px); box-shadow: 0 34px 50px -34px #870636aa; }
+  .branch-card { transition: transform .5s var(--fx-ease), box-shadow .5s; }
+  .branch-card:hover { transform: translateY(-6px) scale(1.01); }
+  .branch-card:hover address svg { animation: fxBounce .9s var(--fx-ease); }
+  .detail-card { transition: transform .5s var(--fx-ease), box-shadow .5s, border-color .4s; }
+  .detail-card:hover { transform: translateX(6px); border-color: var(--fx-gold); box-shadow: -8px 18px 34px -26px #870636aa; }
+  .stat-card { transition: transform .5s var(--fx-spring); }
+  .stat-card:hover { transform: translateY(-8px) rotate(-1deg); }
+  .stat-card:hover .stat-icon svg { animation: fxSpinOnce .8s var(--fx-ease); }
+  .arch-card:hover .arch-card-num { transform: translateY(-6px); transition: transform .5s var(--fx-spring); }
+  .enquiry-card { transition: box-shadow .5s; }
+  .enquiry-card:focus-within { box-shadow: 0 0 0 3px #f8d28b88, 0 30px 50px -34px #870636aa; }
+  .cta-card { transition: transform .6s var(--fx-ease); }
+  .cta-card:hover { transform: scale(1.01); }
+}
+.field input, .field select, .field textarea { transition: border-color .3s, box-shadow .3s, transform .3s var(--fx-ease); }
+.field input:focus, .field select:focus, .field textarea:focus { transform: translateY(-1px); box-shadow: 0 0 0 3px #f8d28b66; }
+
+/* ---------- Floating elements in tinted sections ---------- */
+.section-tint { position: relative; overflow: clip; }
+.section-tint::after { content: ''; position: absolute; width: 220px; height: 220px; right: -60px; top: 12%; border-radius: 50%; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle, #f8d28b33 0 2px, transparent 3px) 0 0 / 22px 22px; mask: radial-gradient(circle, #000 40%, transparent 70%); -webkit-mask: radial-gradient(circle, #000 40%, transparent 70%); opacity: .8; }
+.section-tint > .container { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .section-tint::after { animation: fxDrift 16s ease-in-out infinite alternate; }
+  .eyebrow::before { animation: fxGrow 1s var(--fx-ease) both; }
+  .stat-icon svg { animation: fxFloat 5s ease-in-out infinite; }
+  .stat-card:nth-child(2n) .stat-icon svg { animation-delay: -2s; }
+  .lx-reason-icon svg, .branch-label { animation: none; }
+}
+
+/* ---------- Scroll reveal: per-section variety ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .course-grid [data-reveal]:not(.is-in):nth-child(odd) { transform: translateX(-26px) rotate(-1deg); }
+  html.js .course-grid [data-reveal]:not(.is-in):nth-child(even) { transform: translateX(26px) rotate(1deg); }
+  html.js .branch-grid [data-reveal]:not(.is-in) { transform: scale(.92); }
+  html.js .contact-details [data-reveal]:not(.is-in) { transform: translateX(36px); }
+  html.js .stat-cards [data-reveal]:not(.is-in) { transform: translateY(30px) scale(.85); }
+  html.js .cta-card[data-reveal]:not(.is-in) { transform: scale(.94); clip-path: inset(8% 8% round 30px); }
+  html.js .cta-card[data-reveal] { transition: opacity .8s ease, transform .9s var(--fx-ease), clip-path 1s var(--fx-ease); clip-path: inset(0 round 30px); }
+  html.js .lx-intro[data-reveal]:not(.is-in) { transform: translateY(30px) scaleX(.94); }
+}
+
+/* ---------- Pages: a unique entrance for each ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.navigated .page[data-page="home"] { animation: fxPageZoom .8s var(--fx-ease) both; }
+  html.navigated .page[data-page="courses"] { animation: fxPageRise .75s var(--fx-ease) both; }
+  html.navigated .page[data-page="boduppal"] { animation: fxPageSwing .85s var(--fx-ease) both; transform-origin: 100% 0; }
+  html.navigated .page[data-page="gallery"] { animation: fxPageIris .9s var(--fx-ease) both; }
+  html.navigated .page[data-page="about"] { animation: fxPageBlur .8s ease-out both; }
+  html.navigated .page[data-page="testimonials"] { animation: fxPageFlip .85s var(--fx-ease) both; transform-origin: 50% 0; }
+  html.navigated .page[data-page="contact"] { animation: fxPageSlide .75s var(--fx-ease) both; }
+  /* subtle blinking highlight on page opening */
+  .page-hero h1, .lx-title { position: relative; }
+  .page-hero h1::after { content: ''; position: absolute; inset: -4px -12px; pointer-events: none;
+    background: linear-gradient(105deg, transparent 40%, rgb(255 236 190 / .75) 50%, transparent 60%); background-size: 250% 100%; mix-blend-mode: soft-light; animation: fxGlint 1.6s .5s ease-in-out 2 both; }
+  .banner-ornament { animation: fxBlink 1.2s .7s ease-in-out 3; }
+  .page[data-page="courses"] .jump-links a { animation: fxPopUp .6s var(--fx-spring) both; }
+  .page[data-page="courses"] .jump-links a:nth-child(2) { animation-delay: .12s; }
+  .page[data-page="contact"] .page-hero .actions .btn { animation: fxPopUp .6s var(--fx-spring) both; }
+  .page[data-page="contact"] .page-hero .actions .btn + .btn { animation-delay: .12s; }
+  .page[data-page="boduppal"] .launch-date { animation: fxBlink 1.3s .9s ease-in-out 2; }
+  .page[data-page="gallery"] .filter-bar .chip { animation: fxPopUp .5s var(--fx-spring) both; animation-delay: calc(var(--k, 0) * 60ms); }
+  .page[data-page="testimonials"] .vt-play { animation: fxBlink 1.1s 1s ease-in-out 2; }
+  .lx-seal { animation: fxFloat 6s ease-in-out infinite; }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fxFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes fxFloatSm { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes fxTileIn { from { opacity: 0; transform: translateY(26px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes fxSpin { to { rotate: 360deg; } }
+@keyframes fxSpinOnce { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes fxSnip { 0%, 70%, 100% { rotate: 0deg; } 78% { rotate: -14deg; } 86% { rotate: 6deg; } }
+@keyframes fxSwing { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
+@keyframes fxBounce { 0%, 100% { translate: 0 0; } 30% { translate: 0 -6px; } 55% { translate: 0 0; } 70% { translate: 0 -2px; } }
+@keyframes fxBeat { 0%, 60%, 100% { scale: 1; } 15% { scale: 1.18; } 30% { scale: .96; } 45% { scale: 1.1; } }
+@keyframes fxRing { from { box-shadow: 0 0 0 0 rgb(37 211 102 / .55); } to { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); } }
+@keyframes fxWiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -14deg; } 50% { rotate: 10deg; } 75% { rotate: -5deg; } }
+@keyframes fxArrow { 0%, 100% { translate: 0 0; } 50% { translate: 5px 0; } }
+@keyframes fxGoldFlow { from { background-position: 0 0; } to { background-position: 220% 0; } }
+@keyframes fxPop { 0% { scale: .8; } 60% { scale: 1.12; } 100% { scale: 1; } }
+@keyframes fxPopUp { from { opacity: 0; transform: translateY(14px) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes fxDrift { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-40px, 60px) rotate(25deg); } }
+@keyframes fxGrow { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes fxGlint { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes fxBlink { 0%, 100% { opacity: 1; filter: none; } 50% { opacity: .55; filter: drop-shadow(0 0 10px #f8d28b); } }
+@keyframes fxPageZoom { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes fxPageRise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes fxPageSwing { from { opacity: 0; transform: perspective(1200px) rotateY(-6deg) translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes fxPageIris { from { clip-path: circle(8% at 50% 30%); opacity: .4; } to { clip-path: circle(150% at 50% 30%); opacity: 1; } }
+@keyframes fxPageBlur { from { opacity: 0; filter: blur(12px); } to { opacity: 1; filter: none; } }
+@keyframes fxPageFlip { from { opacity: 0; transform: perspective(1200px) rotateX(-8deg) translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes fxPageSlide { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .why-card, .cols-uniform .tile, .section-tint::after, .lx-seal { animation: none !important; }
+}
+
+/* =========================================================================
+   PERFORMANCE PROFILE
+   Desktop (mouse): full ambient motion. Phones & tablets (touch): entrances, page transitions,
+   reveals and button/tap feedback stay, but continuous decorative loops, blur filters and
+   moving background layers are switched off, because they cost frames while scrolling.
+   ========================================================================= */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cols-uniform li:nth-child(3n + 2) .tile { animation: fxFloatSm 7s ease-in-out infinite; }
+  .cols-uniform li:nth-child(3n) .tile { animation: fxFloatSm 8.5s ease-in-out -3s infinite; }
+}
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .float-layer, .section-tint::after, .lx-footer::before, .banner-silk, .capsule-ring { display: none !important; }
+  .site-header, .site-header.is-scrolled, .site-header.is-solid { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #fffaf7 !important; }
+  .why-card, .why-icon::after, .why-icon svg, .stat-icon svg, .lx-seal, .lx-arch-small, .hero-ring, .hero-frame.third,
+  .banner-sketch, .vt-play::before, .eyebrow::before { animation: none !important; }
+  .scroll-progress { box-shadow: none; }
+  html.navigated .page[data-page="about"] { animation-name: fxPageZoom !important; }
+  html.navigated .page[data-page="gallery"] { animation-name: fxPageRise !important; }
+  .cols-uniform li { animation-duration: .5s !important; animation-delay: calc(min(var(--i, 0), 6) * 40ms) !important; }
+  .tile-button, .why-card, .course-card, .branch-card, .detail-card { box-shadow: 0 10px 22px -18px #87063666 !important; }
+  /* tap feedback instead of hover */
+  .btn:active, .why-card:active, .tile-button:active, .chip:active { transform: scale(.96); transition: transform .12s ease; }
+}
+/* Below-the-fold sections skip rendering work until they approach the screen. */
+@supports (content-visibility: auto) {
+  @media (max-width: 1023px) { main > .section:not(:first-of-type), main > section.cta-band { content-visibility: auto; contain-intrinsic-size: auto 900px; } }
+}
+
+/* Hero "Wear It!" — the script font's swashes extend outside the text box, and the gold
+   gradient text (background-clip: text) is only painted inside that box, so the top of the W
+   and the "!" were cut off. Padding enlarges the painted area; negative margins keep the layout. */
+.lx-title { overflow: visible; padding-right: .1em; }
+.lx-line.lx-script { overflow: visible; padding: .18em .5em .22em .14em; margin-top: -.18em; margin-bottom: -.22em; margin-right: -.5em;
+  width: max-content; max-width: calc(100% - 8% + .5em); clip-path: none; }
+.lx-line:not(.lx-script) { padding-bottom: .1em; }
+@media (max-width: 420px) { .lx-line.lx-script { margin-left: 4%; } }
